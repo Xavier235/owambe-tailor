@@ -248,7 +248,7 @@ window.__owambe=S;
 let tickTimer=null,lastTick=0;
 function multiplier(){return Math.min(2.5,1+0.15*Math.max(0,S.streak-1));}
 function rankFor(p){for(const r of RANKS){if(p>=r.min)return r.name;}return RANKS[RANKS.length-1].name;}
-function award(name){if(!S.badges[name])S.badges[name]=true;}
+function award(name){if(!S.badges[name])S.badges[name]=name;}
 function pick(a){return a[Math.floor(Math.random()*a.length)];}
 function makeSeq(){
   const lvl=S.level;
@@ -493,7 +493,7 @@ function endRush(reason){
     best={score:S.points,points:S.points,finished:S.finished,streak:S.bestStreak,bestStreak:S.bestStreak,rank:rank};
     try{localStorage.setItem(BEST_KEY,JSON.stringify(best));}catch(e){}
   }
-  S.lastResult={points:S.points,finished:S.finished,bestStreak:S.bestStreak,missed:S.missed,rank:rank,badges:Object.values(S.badges),tailor:S.tailor};
+  S.lastResult={points:S.points,finished:S.finished,bestStreak:S.bestStreak,missed:S.missed,rank:rank,badges:Object.keys(S.badges),tailor:S.tailor};
   $("finalPoints").textContent=S.points;
   $("finalFinished").textContent=S.finished;
   $("finalStreak").textContent=S.bestStreak;
@@ -520,7 +520,7 @@ function endRush(reason){
   window.scrollTo(0,0);
 }
 function downloadCard(){
-  const r=S.lastResult||{points:S.points,finished:S.finished,bestStreak:S.bestStreak,rank:rankFor(S.points),badges:Object.values(S.badges),tailor:S.tailor};
+  const r=S.lastResult||{points:S.points,finished:S.finished,bestStreak:S.bestStreak,rank:rankFor(S.points),badges:Object.keys(S.badges),tailor:S.tailor};
   const cv=document.createElement("canvas");cv.width=1080;cv.height=1080;
   const x=cv.getContext("2d");
   const g=x.createLinearGradient(0,0,0,1080);g.addColorStop(0,"#2a0a3d");g.addColorStop(0.6,"#6d1b8f");g.addColorStop(1,"#38104d");
