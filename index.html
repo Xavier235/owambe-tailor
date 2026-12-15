@@ -572,7 +572,7 @@ function startRush(){
   $("resultScreen").classList.add("hidden");
   $("gameScreen").classList.remove("hidden");
   spawnCustomer();spawnCustomer();spawnCustomer();
-  renderQueue();renderSeq();syncLock();updateHud();
+  S.playing=true;renderQueue();renderSeq();syncLock();updateHud();
   if(tickTimer)clearInterval(tickTimer);
   lastTick=Date.now();tickTimer=setInterval(tick,100);
   S.playing=true;
